@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "authority": "cryptoecrypto/HD-MATRIZ",
+  "repository": "LOGO-OFICIAL",
+  "role": "brand-assets",
+  "status": "proposal",
+  "integration": {
+    "mode": "static-assets-only",
+    "runtime": false,
+    "driverDependency": false,
+    "webgpuDependency": false,
+    "rule": "Arquivos de identidade visual permanecem independentes dos drivers e SDKs NVIDIA."
+  },
+  "policy": {
+    "directPushToMain": false,
+    "driversCommitted": false,
+    "credentialsCommitted": false,
+    "hardwareCompatibilityRequired": true,
+    "productionActivationRequiresTests": true
+  }
+}
