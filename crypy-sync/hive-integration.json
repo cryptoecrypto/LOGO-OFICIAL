@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "integrationId": "CRYPY-COLMEIA-GLOBAL-V1",
+  "repository": "cryptoecrypto/LOGO-OFICIAL",
+  "role": "brand-identity-assets",
+  "authority": "LOGO-OFICIAL",
+  "scope": [
+    "official visual identity and brand assets"
+  ],
+  "permissions": {
+    "default": "read-only",
+    "allowedWrites": "Reference/read-only asset source; no runtime code or agent permissions.",
+    "directPushToMain": false,
+    "requiresPullRequest": true,
+    "requiresHumanApproval": true
+  },
+  "centralControlPlane": "cryptoecrypto/LUCY-DEFENDER",
+  "centralRegistryPath": "config/crypy-hive-15.json",
+  "centralArchitecturePath": "docs/CRYPY-AUTONOMOUS-HIVE-15.md",
+  "peers": [
+    "cryptoecrypto/WEB3.1",
+    "cryptoecrypto/HD-MATRIZ",
+    "cryptoecrypto/CRYPY-SECURITY",
+    "cryptoecrypto/CRYPY-LAND",
+    "cryptoecrypto/CRYPYKUT",
+    "cryptoecrypto/LUCY-DEFENDER",
+    "cryptoecrypto/CRYPY-SHOTS"
+  ],
+  "policyRef": "CRYPY-COLMEIA-GLOBAL-V1",
+  "status": "DOCUMENTED_PENDING_REVIEW_AND_RUNTIME_VALIDATION",
+  "privateDataReplication": false,
+  "destructiveSync": false,
+  "notes": [
+    "This file declares the repository's role in the integration; it does not activate a runtime connection.",
+    "No secrets, private memory, backups, sessions, evidence, HD-OCULTO or private HD-MATRIZ content may be copied.",
+    "Promote changes only by reviewed pull request; never push directly to main."
+  ]
+}
