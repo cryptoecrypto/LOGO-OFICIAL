@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-11-29",
+  "repository": "LOGO-OFICIAL",
+  "sourceBranch": "main",
+  "sourceTreeSha": "23e5230eb37e5ed35dcc82847c49373f318bafce",
+  "authority": "cryptoecrypto/LUCY-DEFENDER",
+  "centralPullRequest": "https://github.com/cryptoecrypto/LUCY-DEFENDER/pull/14",
+  "centralBranch": "feature/lucy-global-hive-tree-2026-11-29",
+  "centralIndexPath": "LUCY-CRYPY_MODE/COMEIA-GLOBAL/ARVORE-GLOBAL.json",
+  "centralPluginCatalogPath": "LUCY-CRYPY_MODE/COMEIA-GLOBAL/PLUGINS-GLOBAL.json",
+  "centralVisualizerPath": "LUCY-CRYPY_MODE/COMEIA-GLOBAL/ARVORE-GLOBAL.html",
+  "status": "CATALOG_REFERENCE_ONLY",
+  "connection": {
+    "mode": "read-only",
+    "contentReplication": "not-enabled",
+    "runtimeSync": "blocked-until-approved-token-and-allowlist",
+    "remotePlugins": "disabled-by-default",
+    "privateMasterRequiresAuthenticatedGitHubAccess": true
+  },
+  "safeguards": {
+    "overwriteExisting": false,
+    "deleteSourceFiles": false,
+    "copySecrets": false,
+    "copyPrivateRuntimeData": false,
+    "mergeToMain": false
+  },
+  "note": "Este arquivo conecta o repositório ao catálogo central por referência. Não copia arquivos nem declara sincronização ou integração funcional."
+}
