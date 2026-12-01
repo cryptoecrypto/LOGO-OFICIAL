@@ -1,0 +1,40 @@
+name: CRYPY Global Hive Heartbeat
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: crypy-hive-heartbeat-${{ github.repository }}
+  cancel-in-progress: true
+jobs:
+  heartbeat:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Authenticate this repository with GitHub OIDC
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const token = await core.getIDToken("crypy-global-hive");
+            const repository = context.repo.repo;
+            const version = context.sha;
+            const base = "https://baby-site-auth-production.up.railway.app";
+            async function post(path, body) {
+              const response = await fetch(base + path, {
+                method: "POST",
+                headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json", "Accept": "application/json" },
+                body: JSON.stringify(body)
+              });
+              const data = await response.json().catch(() => ({}));
+              if (!response.ok) throw new Error(path + " HTTP " + response.status + ": " + (data.error || "falha"));
+              return data;
+            }
+            const heartbeat = await post("/api/bridge/heartbeat", { repository, clientId: "github-actions", version });
+            await post("/api/bridge/events", { repository, clientId: "github-actions", type: "module.state", payload: { state: "online", version, health: true } });
+            core.notice(repository + " conectado à Colmeia · " + heartbeat.participant.lastSeen);
