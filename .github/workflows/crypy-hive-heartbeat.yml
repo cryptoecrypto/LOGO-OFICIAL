@@ -38,3 +38,18 @@ jobs:
             const heartbeat = await post("/api/bridge/heartbeat", { repository, clientId: "github-actions", version });
             await post("/api/bridge/events", { repository, clientId: "github-actions", type: "module.state", payload: { state: "online", version, health: true } });
             core.notice(repository + " conectado à Colmeia · " + heartbeat.participant.lastSeen);
+            // Registra alterações incrementais por arquivo; não envia conteúdo bruto nem segredos.
+            if (context.eventName === "push" && context.payload.before && !/^0+$/.test(context.payload.before)) {
+              const comparison = await github.rest.repos.compareCommits({
+                owner: context.repo.owner, repo: context.repo.repo,
+                base: context.payload.before, head: version
+              });
+              const files = comparison.data.files || [];
+              if (files.length > 100) throw new Error("Push alterou mais de 100 arquivos; dividir em commits menores para evitar sincronização parcial.");
+              for (const file of files) {
+                const payload = { path: file.filename, commitSha: version, changeType: file.status || "modified" };
+                if (file.sha) payload.blobSha = file.sha;
+                await post("/api/bridge/events", { repository, clientId: "github-actions", type: "content.changed", payload });
+              }
+              core.notice(repository + " · " + files.length + " alterações de arquivo registradas na Colmeia");
+            }
