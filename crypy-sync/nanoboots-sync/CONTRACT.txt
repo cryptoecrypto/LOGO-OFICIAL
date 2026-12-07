@@ -1,0 +1,4 @@
+CRYPY — CONTRATO DE SINCRONIZAÇÃO GLOBAL v1.0.0
+BABY + LUCY + 13 agentes + Nanoboots; total 15 participantes.
+Este repositório recebe apenas documentação conforme a política de governança. Código JS/CSS, runtime, fontes de DLL e binários não são distribuídos para LOGO-OFICIAL.
+Estado: documentação; runtime desativado; endpoint/autenticação não configurados; sincronização remota não comprovada.
