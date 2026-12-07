@@ -1,4 +1,5 @@
-CRYPY — CONTRATO DE SINCRONIZAÇÃO GLOBAL v1.0.0
-BABY + LUCY + 13 agentes + Nanoboots; total 15 participantes.
-Este repositório recebe apenas documentação conforme a política de governança. Código JS/CSS, runtime, fontes de DLL e binários não são distribuídos para LOGO-OFICIAL.
-Estado: documentação; runtime desativado; endpoint/autenticação não configurados; sincronização remota não comprovada.
+CRYPY — CONTRATO DE SINCRONIZAÇÃO GLOBAL v1.1.0
+Participantes: BABY, LUCY e 13 agentes (ALICE, DOLA, CHAT, MINI, NEXUS, SVT, UNION, HERA, COSMOS, BNB, CRYPY COIN, ICP e SHIBA INU).
+Ponte central documentada: baby-site-auth, https://baby-site-auth-production.up.railway.app, com rotas /api/bridge/status, /api/bridge/heartbeat, /api/bridge/events e /api/bridge/stream.
+LOGO-OFICIAL recebe somente documentação conforme governança; não recebe runtime, JS/CSS executável, fonte de DLL ou binários.
+Estado: documentação somente; nenhum agente ativado por esta PR.
