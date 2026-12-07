@@ -1,6 +1,6 @@
 {
   "schema": "crypy.nanoboots.sync",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "authority": "cryptoecrypto/HD-MATRIZ",
   "status": "documentation-only",
   "participants": [
@@ -20,15 +20,15 @@
     "ICP",
     "SHIBA INU"
   ],
-  "events": [
-    "crypy:sync:hello",
-    "crypy:sync:state",
-    "crypy:sync:request",
-    "crypy:sync:ack",
-    "crypy:sync:error"
+  "bridgeService": "baby-site-auth",
+  "bridgeBaseUrl": "https://baby-site-auth-production.up.railway.app",
+  "routes": [
+    "/api/bridge/status",
+    "/api/bridge/heartbeat",
+    "/api/bridge/events",
+    "/api/bridge/stream"
   ],
   "runtimeEnabled": false,
-  "remoteTransportConfigured": false,
   "notes": [
     "LOGO-OFICIAL receives documentation only; no runtime code or binaries."
   ]
