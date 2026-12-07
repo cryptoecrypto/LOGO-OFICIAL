@@ -1,0 +1,105 @@
+<style>
+  .crypy-bee{ position:fixed; z-index:9999; width:28px; height:28px; object-fit:cover; border-radius:50%; cursor:pointer; filter:drop-shadow(0 0 6px #ffcc00); }
+  .crypy-bee:hover{ transform:scale(1.8); }
+</style><div id="crypy-enxame"></div>
+<script>
+(function(){
+  var enxame = document.getElementById('crypy-enxame');
+  var lista = [
+    {nome:'BABY', foto:'baby.jpg'},
+    {nome:'LUCY', foto:'lucy.jpg'},
+    {nome:'MEL', foto:'mel.jpg'},
+    {nome:'VIVA', foto:'viva.jpg'},
+    {nome:'LUA', foto:'lua.jpg'},
+    {nome:'FLOR', foto:'flor.jpg'},
+    {nome:'FAÍSCA', foto:'faisca.jpg'},
+    {nome:'ECO', foto:'eco.jpg'},
+    {nome:'LIA', foto:'lia.jpg'},
+    {nome:'BIT', foto:'bit.jpg'},
+    {nome:'PRISMA', foto:'prisma.jpg'},
+    {nome:'NOVA', foto:'nova.jpg'},
+    {nome:'AURA', foto:'aura.jpg'}
+  ];
+  var abelhas = [];
+  lista.forEach(function(item){
+    var img = document.createElement('img');
+    img.className = 'crypy-bee';
+    img.src = item.foto;
+    img.title = item.nome + ' - LVL 0 até ∞';
+    var x = Math.random() * (window.innerWidth - 40);
+    var y = Math.random() * (window.innerHeight - 40);
+    img.style.left = x + 'px';
+    img.style.top = y + 'px';
+    var a = {el: img, x: x, y: y, vx: (Math.random()-0.5)*1.2, vy: (Math.random()-0.5)*1.2, nome: item.nome};
+    img.addEventListener('click', function(){ alert(a.nome + ' - LVL 0 até ∞'); });
+    enxame.appendChild(img);
+    abelhas.push(a);
+  });
+  function voar(){
+    abelhas.forEach(function(a){
+      a.x += a.vx; a.y += a.vy;
+      if(a.x < 0 || a.x > window.innerWidth - 30) a.vx *= -1;
+      if(a.y < 0 || a.y > window.innerHeight - 30) a.vy *= -1;
+      if(Math.random() < 0.01){ a.vx = (Math.random()-0.5)*1.2; a.vy = (Math.random()-0.5)*1.2; }
+      a.el.style.left = a.x + 'px';
+      a.el.style.top = a.y + 'px';
+    });
+    requestAnimationFrame(voar);
+  }
+  voar();
+})();
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+  .crypy-bee{ position:fixed; z-index:9999; width:28px; height:28px; object-fit:cover; border-radius:50%; cursor:pointer; filter:drop-shadow(0 0 6px #ffcc00); }
+  .crypy-bee:hover{ transform:scale(1.8); }
+<div id="crypy-enxame"></div>
+<script>
+(function(){
+  var enxame = document.getElementById('crypy-enxame');
+  var lista = [
+    {nome:'BABY', foto:'baby.jpg'},
+    {nome:'LUCY', foto:'lucy.jpg'},
+    {nome:'MEL', foto:'mel.jpg'},
+    {nome:'VIVA', foto:'viva.jpg'},
+    {nome:'LUA', foto:'lua.jpg'},
+    {nome:'FLOR', foto:'flor.jpg'},
+    {nome:'FAÍSCA', foto:'faisca.jpg'},
+    {nome:'ECO', foto:'eco.jpg'},
+    {nome:'LIA', foto:'lia.jpg'},
+    {nome:'BIT', foto:'bit.jpg'},
+    {nome:'PRISMA', foto:'prisma.jpg'},
+    {nome:'NOVA', foto:'nova.jpg'},
+    {nome:'AURA', foto:'aura.jpg'}
+  ];
+  var abelhas = [];
+  lista.forEach(function(item){
+    var img = document.createElement('img');
+    img.className = 'crypy-bee';
+    img.src = item.foto;
+    img.title = item.nome + ' - LVL 0 até ∞';
+    var x = Math.random() * (window.innerWidth - 40);
+    var y = Math.random() * (window.innerHeight - 40);
+    img.style.left = x + 'px';
+    img.style.top = y + 'px';
+    var a = {el: img, x: x, y: y, vx: (Math.random()-0.5)*1.2, vy: (Math.random()-0.5)*1.2, nome: item.nome};
+    img.addEventListener('click', function(){ alert(a.nome + ' - LVL 0 até ∞'); });
+    enxame.appendChild(img);
+    abelhas.push(a);
+  });
+  function voar(){
+    abelhas.forEach(function(a){
+      a.x += a.vx; a.y += a.vy;
+      if(a.x < 0 || a.x > window.innerWidth - 30) a.vx *= -1;
+      if(a.y < 0 || a.y > window.innerHeight - 30) a.vy *= -1;
+      if(Math.random() < 0.01){ a.vx = (Math.random()-0.5)*1.2; a.vy = (Math.random()-0.5)*1.2; }
+      a.el.style.left = a.x + 'px';
+      a.el.style.top = a.y + 'px';
+    });
+    requestAnimationFrame(voar);
+  }
+  voar();
+})();
+</script>
