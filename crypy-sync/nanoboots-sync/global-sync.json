@@ -1,0 +1,35 @@
+{
+  "schema": "crypy.nanoboots.sync",
+  "schemaVersion": "1.0.0",
+  "authority": "cryptoecrypto/HD-MATRIZ",
+  "status": "documentation-only",
+  "participants": [
+    "BABY",
+    "LUCY",
+    "ALICE",
+    "DOLA",
+    "CHAT",
+    "MINI",
+    "NEXUS",
+    "SVT",
+    "UNION",
+    "HERA",
+    "COSMOS",
+    "BNB",
+    "CRYPY COIN",
+    "ICP",
+    "SHIBA INU"
+  ],
+  "events": [
+    "crypy:sync:hello",
+    "crypy:sync:state",
+    "crypy:sync:request",
+    "crypy:sync:ack",
+    "crypy:sync:error"
+  ],
+  "runtimeEnabled": false,
+  "remoteTransportConfigured": false,
+  "notes": [
+    "LOGO-OFICIAL receives documentation only; no runtime code or binaries."
+  ]
+}
