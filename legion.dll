@@ -1,0 +1,114 @@
+<!-- colmeia - cursor perfeito - 2379 - comportamento de abelha -->
+<style>
+.crypy-swarm{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:visible}
+.crypy-bee{position:absolute;object-fit:contain;will-change:transform;pointer-events:none}
+#crypy-canvas{position:fixed;inset:0;pointer-events:none;z-index:9998}
+</style>
+<div class="crypy-swarm" id="swarm"></div>
+<canvas id="crypy-canvas"></canvas>
+<script>
+const BEES=[
+{id:"mel",src:"mel.png",w:34},{id:"viva",src:"viva.png",w:34},{id:"lua",src:"lua.png",w:34},
+{id:"flor",src:"flor.png",w:34},{id:"faisca",src:"faisca.png",w:34},{id:"eco",src:"eco.png",w:34},
+{id:"lia",src:"lia.png",w:34},{id:"bit",src:"bit.png",w:34},{id:"prisma",src:"prisma.png",w:34},
+{id:"nova",src:"nova.png",w:34},{id:"aura",src:"aura.png",w:34},
+{id:"lucy",src:"lucy.png",w:44},{id:"baby",src:"baby.png",w:44}];
+const swarm=document.getElementById('swarm');
+const cv=document.getElementById('crypy-canvas'), ctx=cv.getContext('2d');
+function resize(){cv.width=innerWidth; cv.height=innerHeight;} resize(); addEventListener('resize',resize);
+let mx=innerWidth/2,my=innerHeight/2,lastMove=Date.now(),lastStop=0;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;lastMove=Date.now();});
+addEventListener('touchmove',e=>{mx=e.touches[0].clientX;my=e.touches[0].clientY;lastMove=Date.now();},{passive:true});
+function makeTransparent(src,cb){
+  let img=new Image(); img.src=src;
+  img.onload=()=>{
+    let c=document.createElement('canvas'); c.width=img.width; c.height=img.height;
+    let d=c.getContext('2d'); d.drawImage(img,0,0);
+    let p=d.getImageData(0,0,c.width,c.height);
+    for(let i=0;i<p.data.length;i+=4){ if(p.data[i]>235&&p.data[i+1]>235&&p.data[i+2]>235) p.data[i+3]=0; }
+    d.putImageData(p,0,0); cb(c.toDataURL());
+  };
+}
+let principais=[], secundarias=[], nanobots=[];
+let t=0;
+let cores=['#ff2d55','#00ff88','#00bfff','#ff3df0','#b266ff','#00ffff','#ffcc00','#ff6a00'];
+let desenhoAtual=0;
+const desenhos=['galaxia','buraco negro','big bang','nebulosa','constelacao','via lactea','supernova','planeta com anel','lua','sol','estrela cadente','portal cosmico','hipercubo','hiperesfera','toro 5d','espiral 5d','estrela 5d','flor 5d','favo 5d','infinito 5d','onda 5d','piramide 5d','vortice 5d','mandala 5d','colisor','choque quantico','anel de colisao','espiral quantica','explosao quantica','onda de choque','fissao','fusao','atomo','proton','eletron','quark','buraco de minhoca'];
+setInterval(()=>{ desenhoAtual=Math.floor(Math.random()*desenhos.length); }, 3500);
+BEES.forEach((b,bi)=>{
+  makeTransparent(b.src,(url)=>{
+    // 1 principal
+    let el=document.createElement('img'); el.src=url; el.className='crypy-bee';
+    el.style.width=b.w+'px'; el.style.height=b.w+'px'; swarm.appendChild(el);
+    principais.push({el,x:mx,y:my,tx:mx,ty:my,fase:Math.random()*100, pouso:0});
+    // 13 secundárias médias por principal = 169
+    for(let k=0;k<13;k++){
+      let e2=document.createElement('img'); e2.src=url; e2.className='crypy-bee';
+      e2.style.width='20px'; e2.style.height='20px'; e2.style.opacity='0'; swarm.appendChild(e2);
+      secundarias.push({el:e2,x:mx,y:my,tx:mx,ty:my,mae:bi,fase:Math.random()*100,ativa:false});
+    }
+    // 169 nanobots minúsculos por principal em canvas = 2197, menores que as abelhas
+    for(let k=0;k<169;k++){
+      nanobots.push({x:mx,y:my,tx:mx,ty:my,mae:bi,fase:Math.random()*100,ativa:false,cor:cores[Math.floor(Math.random()*cores.length)],size:2+Math.random()*2});
+    }
+  });
+});
+function alvoDesenho(i,total){
+  let a=t*0.01+i*(Math.PI*2/total);
+  if(desenhoAtual%3===0) return {x:mx+Math.cos(a)*110, y:my+Math.sin(a)*110};
+  if(desenhoAtual%3===1) return {x:mx+Math.cos(a)*(20+(t*0.02)%110), y:my+Math.sin(a)*(20+(t*0.02)%110)};
+  return {x:mx+(i-total/2)*10, y:my+Math.sin(t*0.02+i)*50};
+}
+function loop(){
+  requestAnimationFrame(loop); t++;
+  let parado=Date.now()-lastMove>300; // agrupar
+  let tempoParado=Date.now()-lastMove;
+  let liberado=tempoParado>3000; // 3 segundos agrupado sem efeito, depois todas em ação
+  let corAtual=cores[Math.floor(t/120)%cores.length];
+  // principais - comportamento de abelha
+  principais.forEach((b,i)=>{
+    let p;
+    if(!parado){ p={x:mx+(Math.random()-0.5)*30, y:my+(Math.random()-0.5)*30}; }
+    else { p={x:mx+(Math.random()-0.5)*50, y:my+(Math.random()-0.5)*50}; }
+    let v = !parado ? 0.18 : 0.03;
+    // zigue-zague + pairar + tremidinha de asa
+    let zigue=Math.sin(t*0.15+i)*8, sobe=Math.sin(t*0.08+i*1.7)*5;
+    if(b.pouso>0){ b.pouso--; p={x:b.x,y:b.y}; }
+    else if(Math.random()<0.002){ b.pouso=60; }
+    b.x+=(p.x-b.x)*v; b.y+=(p.y-b.y)*v;
+    let balanco=Math.sin(t*0.2+i)*8;
+    b.el.style.transform='translate('+(b.x+zigue)+'px,'+(b.y+sobe)+'px) rotate('+balanco+'deg)';
+    b.el.style.filter='hue-rotate('+((t+i*30)%360)+'deg) saturate(1.4)';
+  });
+  // secundárias - 169 - quem faz os desenhos
+  secundarias.forEach((b,i)=>{
+    b.ativa = liberado;
+    if(!b.ativa){ b.el.style.opacity='0'; b.x=principais[b.mae]?.x||mx; b.y=principais[b.mae]?.y||my; return; }
+    b.el.style.opacity='1';
+    let p=alvoDesenho(i,secundarias.length);
+    // colisão quântica de vez em quando
+    if(Math.random()<0.001){ p={x:mx,y:my}; }
+    b.x+=(p.x-b.x)*0.04; b.y+=(p.y-b.y)*0.04;
+    let zigue=Math.sin(t*0.18+i)*6;
+    b.el.style.transform='translate('+(b.x+zigue)+'px,'+b.y+'px) rotate('+Math.sin(t*0.2+i)*10+'deg)';
+    b.el.style.filter='hue-rotate('+((t+i*20)%360)+'deg) saturate(1.5)';
+  });
+  // nanobots - 2197 - minúsculos, menores que as abelhas
+  ctx.clearRect(0,0,cv.width,cv.height);
+  if(liberado){
+    nanobots.forEach((b,i)=>{
+      let p=alvoDesenho(i,nanobots.length);
+      b.x+=(p.x-b.x)*0.03; b.y+=(p.y-b.y)*0.03;
+      ctx.fillStyle=b.cor; ctx.globalAlpha=0.9;
+      // corpo minúsculo de abelha - traço, não bola
+      ctx.fillRect(b.x,b.y,b.size,b.size*0.6);
+      ctx.fillStyle='#000'; ctx.fillRect(b.x+b.size*0.3,b.y,b.size*0.3,b.size*0.6);
+    });
+  }
+  // absorver: quando volta a andar, tudo volta para dentro das 13
+  if(!parado){
+    secundarias.forEach(b=>{ b.ativa=false; b.el.style.opacity='0'; });
+  }
+}
+loop();
+</script>
