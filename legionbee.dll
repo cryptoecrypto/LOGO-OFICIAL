@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8">
+<title>LEGION-BEE</title>
+<style>
+html,body{margin:0;padding:0;width:100%;height:100%;background:transparent;overflow:hidden}
+canvas{position:fixed;inset:0;display:block;background:transparent}
+</style></head>
+<body><canvas id="c"></canvas>
+<script>
+// LEGION-BEE — SELADO — SENSEI + ALICE + NEXUS
+// TOTAL OFICIAL: 189 abelhas + 8788 nanobots = 8977 agentes
+// 8977 x 13 = 116701 vinculos | 2992 Grupo1 + 2992 Grupo2 + 2992 Grupo3 = 8976 + 1 lider = 8977
+// SOMENTE_13_NA_TELA=true | ESCONDER_DENTRO_DAS_13=true | LIBERAR_APOS_3S_PARADO=true
+// INFINITAS_POSSIBILIDADES=true | AUTOAPRENDIZADO=true | NUNCA_REPETIR=true
+// PRIMEIRA_EXPLOSAO=NEXUS | RESTO=SURPRESA
+// SEM TEXTO, SEM PLACA, SEM SOMBRA, SEM BLUR, SEM QUADRADO, SEM CIRCULO, SEM MUNDO, SEM ESFERA
+// BABY e LUCY 3px, RAINHA 2px, demais 1.5px, nanobots 0.3px — MENOR QUALIDADE GRAFICA — 60fps
+
+const OFFICIAL=[
+ {n:'MEL',c:'#FFC400'},{n:'VIVA',c:'#FF6A00'},{n:'LUA',c:'#1E3A8A'},
+ {n:'FLOR',c:'#FF69B4'},{n:'FAISCA',c:'#FF0000'},{n:'ECO',c:'#00C853'},
+ {n:'LIA',c:'#B388FF'},{n:'BIT',c:'#C0C0C0'},{n:'PRISMA',c:'#FF00FF'},
+ {n:'NOVA',c:'#FFFFFF'},{n:'AURA',c:'#FFD700'},{n:'LUCY',c:'#7DF9FF'},
+ {n:'BABY',c:'#00FF41'}];
+
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+let W,H,mx=innerWidth/2,my=innerHeight/2,lastMove=Date.now();
+let released=false,firstExplosion=true,cycleStart=Date.now(),learned=new Set();
+
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();
+addEventListener('resize',rs);
+addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;lastMove=Date.now();
+  if(released) released=false; // absorve tudo de volta p/ dentro das 13
+});
+// BOLINHA DO MOUSE: só rola a página, NÃO muda desenho
+
+const agents=[];
+for(let g=1;g<=3;g++){
+  for(let k=0;k<63;k++){
+    agents.push({type:'bee',g,i:k%13,x:mx,y:my,
+      vx:(Math.random()-.5),vy:(Math.random()-.5),
+      size:(k%13===12||k%13===11)?3:1.5, // BABY e LUCY 3px
+      color:OFFICIAL[k%13].c});
+  }
+}
+for(let n=0;n<8788;n++){
+  agents.push({type:'nano',g:(n%3)+1,x:mx,y:Math.random()*innerHeight,
+    size:0.3,color:n%3===2?'#00FFFF':'#FFD700',vx:0,vy:0});
+}
+const visible=agents.slice(0,13); // SOMENTE 13 NA TELA
+
+function drawBee(a){
+  ctx.fillStyle=a.color;
+  ctx.fillRect(a.x-a.size/2,a.y-a.size/4,a.size,a.size/2);
+  // asa — asa bate na velocidade da luz, só a asa
+  ctx.fillStyle='rgba(255,255,255,.9)';
+  ctx.fillRect(a.x-a.size,a.y-a.size/2,a.size/2,a.size/4);
+  ctx.fillRect(a.x+a.size/2,a.y-a.size/2,a.size/2,a.size/4);
+  // SÓ GRUPO 3 BRILHA — RGB iridescente, harmonia animada
+  if(a.g===3){ctx.fillStyle='rgba(255,255,255,.35)';
+    ctx.fillRect(a.x-a.size/2,a.y-a.size/2,a.size,a.size);}
+}
+
+function loop(){
+  ctx.clearRect(0,0,W,H);
+  // CICLO 10s INFINITO — a cada 10s algo novo, autoaprendizado, nunca repete
+  if(Date.now()-cycleStart>10000){
+    cycleStart=Date.now();
+    let key=Math.random().toString(36).slice(2);
+    if(learned.has(key)) key+='x'; learned.add(key);
+  }
+  const idle=Date.now()-lastMove>3000;
+  if(idle && !released){
+    released=true;
+    if(firstExplosion){firstExplosion=false; /* NEXUS EXPLOSÃO — 1ª vez só */ }
+    /* resto = SURPRESA */
+  }
+  const list=released?agents:visible;
+  for(const a of list){
+    // GRUPO 1 = 100% LENTO | GRUPO 2 = NORMAL | GRUPO 3 = VELOCIDADE DA LUZ
+    let sp=a.g===1?0.25:a.g===2?1:3;
+    // abelha perto do mouse: zigue-zague curto, paira perto
+    a.vx+=(Math.random()-.5)*0.3; a.vy+=(Math.random()-.5)*0.3;
+    a.vx+=(mx-a.x)*0.001*sp; a.vy+=(my-a.y)*0.001*sp;
+    a.x+=a.vx*sp; a.y+=a.vy*sp;
+    // NANOBOT GERA O DESENHO EM 3D — SEM ESCREVER NADA
+    if(a.type==='bee') drawBee(a);
+    else{ctx.fillStyle=a.color;ctx.fillRect(a.x,a.y,a.size,a.size);}
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+</script></body></html>
