@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRYPY-NANO-RENDER — Código Único</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#000;color:#fff;font-family:Arial,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;display:block}
+#top{position:fixed;top:8px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:2px;z-index:5;text-shadow:0 0 8px #00FF41}
+#top b{color:#00FF41}
+#ctrl{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;z-index:5}
+button{background:#111;color:#00FF41;border:1px solid #00FF41;border-radius:20px;padding:8px 12px;cursor:pointer;font-size:12px}
+button.ativo{background:#00FF41;color:#000}
+#audit{position:fixed;top:36px;right:10px;width:230px;background:rgba(0,0,0,.82);border:1px solid #00FF41;border-radius:10px;padding:10px;font-size:11px;z-index:5;display:none;max-height:70vh;overflow:auto;white-space:pre-line}
+#bars{position:fixed;bottom:52px;left:50%;transform:translateX(-50%);display:flex;gap:10px;font-size:10px;z-index:5}
+.bar{width:90px;height:6px;background:#222;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#00FF41;width:0%}
+#baby{position:fixed;top:36px;left:10px;border:1px solid #00FF41;border-radius:20px;padding:5px 10px;font-size:11px;z-index:5;background:rgba(0,0,0,.7)}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div id="top"><b>CRYPY-NANO-RENDER</b> • <span id="clock">--:--:--</span> • <span id="date">--/--/----</span> • 299.169 NANOBOOTS + 13 = 299.182</div>
+<div id="baby">⬛ 13 ABELHAS = 100% NANOBOOTS, SEM DESENHO • 299.169</div>
+<div id="audit"></div>
+<div id="bars"><span>GRAVES <span class="bar"><i id="b1"></i></span></span><span>MÉDIOS <span class="bar"><i id="b2"></i></span></span><span>AGUDOS <span class="bar"><i id="b3"></i></span></span></div>
+<div id="ctrl">
+<button id="micBtn">🎤 LIGAR MICROFONE</button><button id="musBtn">🎵 ESCOLHER MÚSICA</button><input type="file" id="mus" accept="audio/*" hidden>
+<button id="pauseBtn">⏸ PAUSAR</button>
+<button data-nivel="eco" class="ativo">ECONÔMICO</button><button data-nivel="adv">AVANÇADO</button><button data-nivel="ext">EXTREMO</button>
+<button id="concBtn">🐝 CONCENTRAR — VIRAR AS 13 ABELHAS</button><button id="solBtn">✨ SOLTAR ENXAME</button><button id="audBtn">🔍 AUDITORIA</button>
+</div>
+<script>
+// ===== CRYPY-NANO-RENDER — 1 CÓDIGO SÓ =====
+// 1) GRUPOS / TOTAL
+const GRUPOS=[
+{nome:"MEL",cor:"#FFD700"},{nome:"VIVA",cor:"#FF2D2D"},{nome:"LUA",cor:"#C0C0C0"},
+{nome:"FLOR",cor:"#FF69B4"},{nome:"FAÍSCA",cor:"#FF8C00"},{nome:"ECO",cor:"#00FF7F"},
+{nome:"LIA",cor:"#00FFFF"},{nome:"BIT",cor:"#2D7DFF"},{nome:"PRISMA",cor:"#FF00FF"},
+{nome:"NOVA",cor:"#9B30FF"},{nome:"AURA",cor:"#FFC300"},{nome:"LUCY",cor:"#00FFAA"},
+{nome:"BABY",cor:"#00FF41",liderFinal:true}];
+const POR_GRUPO=23013, TOTAL_NANOBOOTS=13*POR_GRUPO, TOTAL_GERAL=TOTAL_NANOBOOTS+13;
+// 2) MEMÓRIA COMPARTILHADA
+const memoria=[]; function aprender(m){memoria.push(m); if(memoria.length>100) memoria.shift();}
+// 3) BINÁRIO
+let binario=""; for(let i=0;i<200;i++) binario+=Math.random()>.5?"1":"0";
+function lerBinario(i){const t=binario.slice(i*10,i*10+10); const s=[...t].filter(c=>c==="1").length; return s>5?"liquido":s>2?"solido":"holografico";}
+// 4) I.A. + BABY
+let audioAtual={graves:.3,medios:.3,agudos:.3,batida:0};
+function pensarLider(g,a){const d={forma:a.graves>.7?"onda":a.agudos>.7?"jorro":"fita",estado:lerBinario(GRUPOS.indexOf(g)),dir:Math.random()*Math.PI*2}; aprender(d); return d;}
+const BABY={nome:"BABY",piscar(){GRUPOS.forEach(g=>pensarLider(g,audioAtual));}};
+// 5) CANVAS / PARTÍCULAS — física coletiva, identidade individual
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d"); let W,H; function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;} addEventListener("resize",resize); resize();
+let nivel="eco"; const Q={eco:2600,adv:6500,ext:12000}[nivel]||2600; let QUANT=2600;
+let pts=[]; for(let i=0;i<12000;i++){const g=GRUPOS[i%13]; pts.push({g:g.nome,cor:g.cor,x:Math.random(),y:Math.random(),vx:0,vy:0,vida:Math.random(),s:Math.random()});}
+let mx=.5,my=.5,pausado=false; let concentrado=true, concT=1; let segueX=.5, segueY=.5; const ABELHAS=[]; function alvosAbelhas(){ABELHAS.length=0; for(let i=0;i<13;i++){ABELHAS.push({cx:segueX-0.38+(i%5)*0.19, cy:segueY-0.22+Math.floor(i/5)*0.22});}} alvosAbelhas(); addEventListener('pointermove',e=>{mx=e.clientX/W; my=e.clientY/H;}); addEventListener('touchmove',e=>{const tt=e.touches[0]; mx=tt.clientX/W; my=tt.clientY/H;},{passive:true}); addEventListener("pointermove",e=>{mx=e.clientX/W;my=e.clientY/H;});
+let t=0; function frame(){requestAnimationFrame(frame); if(pausado) return; t+=0.008;
+ctx.fillStyle="rgba(0,0,0,0.28)"; ctx.fillRect(0,0,W,H);
+// binário de fundo
+ctx.font="10px monospace"; ctx.fillStyle="rgba(0,255,65,0.18)"; ctx.fillText(binario.slice(0,80),10,H-70);
+if(Math.random()<.02) binario=binario.slice(1)+(Math.random()>.5?"1":"0");
+// batida suave automática + áudio
+audioAtual.batida=.5+.5*Math.sin(t*2.2); audioAtual.graves=.3+.4*Math.abs(Math.sin(t*1.7));
+const dec=GRUPOS.map(g=>pensarLider(g,audioAtual));
+for(let i=0;i<QUANT;i++){const p=pts[i]; const gi=GRUPOS.findIndex(g=>g.nome===p.g);
+// fluxo coletivo + variação individual — nunca repete
+const fx=Math.sin(p.y*4+t+gi)*0.0012, fy=Math.cos(p.x*4+t+gi)*0.0012;
+segueX+=(mx-segueX)*0.06; segueY+=(my-segueY)*0.06; alvosAbelhas();
+if(concentrado){ concT=Math.min(1,concT+0.004); const al=ABELHAS[gi]; let tx,ty; const a=p.s*6.28, rr=Math.sqrt(p.vida);
+ // ABELHA SÓ DE NANOBOOTS - 60% corpo, 25% asas, 15% cabeça. Nenhum desenho, nenhum contorno.
+ if(p.s<0.60){ tx=al.cx+Math.cos(a)*0.045*rr; ty=al.cy+Math.sin(a)*0.032*rr; }
+ else if(p.s<0.85){ const lado=p.s<0.725?-1:1; tx=al.cx+lado*0.032+Math.cos(a)*0.022*rr; ty=al.cy-0.038+Math.sin(a)*0.012*rr; }
+ else { tx=al.cx+0.048+Math.cos(a)*0.012*rr; ty=al.cy-0.006+Math.sin(a)*0.012*rr; }
+ p.vx+=(tx-p.x)*0.05*concT; p.vy+=(ty-p.y)*0.05*concT; p.vx*=0.90; p.vy*=0.90;
+} else { concT=Math.max(0,concT-0.01); p.vx=(p.vx+fx+(mx-0.5)*0.0004)*0.96; p.vy=(p.vy+fy+(my-0.5)*0.0004)*0.96; }
+// mouse empurra como água
+const dx=p.x-mx, dy=p.y-my, d=Math.hypot(dx,dy)||0.001; if(d<0.12){p.vx+=dx/d*0.004; p.vy+=dy/d*0.004;}
+p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>1)p.vx*=-1; if(p.y<0||p.y>1)p.vy*=-1; if(p.x<0)p.x=0; if(p.x>1)p.x=1; if(p.y<0)p.y=0; if(p.y>1)p.y=1;
+p.vida+=audioAtual.batida*0.002; if(p.vida>1)p.vida=0;
+// LOD: longe do centro perde detalhe — partícula tão fina que só o enxame aparece
+const dist=Math.hypot(p.x-.5,p.y-.5); const lod=dist>.4?0.35:1;
+const r=(nivel==="ext"?1.6:nivel==="adv"?1.2:0.8)*lod*(0.6+p.vida*0.8);
+ctx.globalAlpha=0.28*lod*(0.4+p.vida); ctx.fillStyle=p.cor; ctx.beginPath(); ctx.arc(p.x*W,p.y*H,r,0,7); ctx.fill();
+}
+ctx.globalAlpha=1; document.getElementById("b1").style.width=(audioAtual.graves*100)+"%"; document.getElementById("b2").style.width=(audioAtual.medios*100)+"%"; document.getElementById("b3").style.width=(audioAtual.agudos*100)+"%";
+}
+// 6) DATA / HORA MUNDIAL
+setInterval(()=>{const d=new Date(); document.getElementById("clock").textContent=d.toLocaleTimeString("pt-BR"); document.getElementById("date").textContent=d.toLocaleDateString("pt-BR");},1000);
+// 7) CONTROLES
+let audioCtx,analyser,dados; document.getElementById("micBtn").onclick=async()=>{try{audioCtx=new (window.AudioContext||window.webkitAudioContext)(); const s=await navigator.mediaDevices.getUserMedia({audio:true}); const src=audioCtx.createMediaStreamSource(s); analyser=audioCtx.createAnalyser(); analyser.fftSize=256; src.connect(analyser); dados=new Uint8Array(analyser.frequencyBinCount); setInterval(()=>{if(!analyser)return; analyser.getByteFrequencyData(dados); audioAtual.graves=dados[2]/255; audioAtual.medios=dados[40]/255; audioAtual.agudos=dados[90]/255;},100);}catch(e){alert("Microfone não liberado.");}};
+document.getElementById("musBtn").onclick=()=>document.getElementById("mus").click();
+document.getElementById("mus").onchange=e=>{const f=e.target.files[0]; if(!f)return; const a=new Audio(URL.createObjectURL(f)); a.loop=true; a.play(); if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)(); const src=audioCtx.createMediaElementSource(a); analyser=audioCtx.createAnalyser(); analyser.fftSize=256; src.connect(analyser); analyser.connect(audioCtx.destination); dados=new Uint8Array(analyser.frequencyBinCount); setInterval(()=>{if(!analyser)return; analyser.getByteFrequencyData(dados); audioAtual.graves=dados[2]/255; audioAtual.medios=dados[40]/255; audioAtual.agudos=dados[90]/255;},100);};
+document.getElementById("pauseBtn").onclick=e=>{pausado=!pausado; e.target.textContent=pausado?"▶ CONTINUAR":"⏸ PAUSAR";};
+document.querySelectorAll("[data-nivel]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-nivel]").forEach(x=>x.classList.remove("ativo")); b.classList.add("ativo"); nivel=b.dataset.nivel; QUANT=nivel==="ext"?12000:nivel==="adv"?6500:2600;});
+document.getElementById("concBtn").onclick=()=>{concentrado=true; BABY.piscar();};
+document.getElementById("solBtn").onclick=()=>{concentrado=false;};
+// 8) AUDITORIA — conta grupo por grupo
+document.getElementById("audBtn").onclick=()=>{let soma=0,txt="🔍 AUDITORIA CRYPY\n"; GRUPOS.forEach((g,i)=>{soma+=POR_GRUPO; txt+=(i+1)+". "+g.nome+" = 23.013 | acumulado: "+soma.toLocaleString("pt-BR")+"\n";}); txt+="\nTOTAL NANOBOOTS: "+soma.toLocaleString("pt-BR")+"\nTOTAL GERAL: "+(soma+13).toLocaleString("pt-BR")+" (299.169 + 13)\n13 x 23.013 = 299.169 ✓\nAUDITORIA CONFIRMADA\n"+new Date().toLocaleString("pt-BR"); const el=document.getElementById("audit"); el.style.display="block"; el.textContent=txt; BABY.piscar();};
+setInterval(()=>{if(Math.random()<.05) BABY.piscar();},4000);
+frame();
+</script></body></html>

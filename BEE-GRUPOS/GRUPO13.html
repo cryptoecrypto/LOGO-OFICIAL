@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRYPY - Calculadora Infinita - Todas Em Harmonia</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#000;color:#fff;font-family:Arial;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0}
+#wrap{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:10px}
+h1{text-align:center;font-size:16px;color:#00FF41;text-shadow:0 0 10px #000}
+#regra{text-align:center;font-size:12px;color:#FFD700;border:1px solid #FFD700;border-radius:10px;padding:8px;margin:8px 0;background:rgba(0,0,0,0.7)}
+#visor{background:rgba(17,17,17,0.92);border:1px solid #00FF41;border-radius:12px;padding:14px;font-size:22px;text-align:right;min-height:60px;word-break:break-all}
+#visor small{display:block;font-size:11px;color:#00FF41;text-align:left}
+#res{font-size:24px;color:#00FF41;font-weight:bold}
+#aprend{font-size:11px;color:#00FFFF;margin:6px 0;text-align:center;background:rgba(0,0,0,0.7);border-radius:8px;padding:4px}
+#teclas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+button{padding:16px 0;font-size:18px;border:none;border-radius:12px;background:rgba(26,26,26,0.92);color:#fff;font-weight:bold}
+button.verde{background:#00FF41;color:#000}button.roxo{background:#7B2FFF;color:#fff}button.ciano{background:#00FFFF;color:#000}
+#harmBtn{background:#00FF41;color:#000}
+#reais{background:rgba(10,10,10,0.92);border:1px solid #FFD700;border-radius:12px;padding:10px;margin-top:10px;font-size:12px;line-height:1.8}
+#reais b{color:#FFD700}
+#hist{background:rgba(10,10,10,0.92);border:1px solid #333;border-radius:12px;padding:10px;margin-top:10px;font-size:12px;max-height:200px;overflow:auto}
+#codigo{display:none;background:#000;color:#00FF41;padding:10px;font-size:11px;white-space:pre-wrap;word-break:break-all;border:1px solid #00FF41;margin-top:10px}
+</style></head><body>
+<canvas id="bg"></canvas>
+<div id="wrap">
+<h1>CRYPY - CALCULADORA INFINITA</h1>
+<div id="regra">🔒 REGRA UNICA - TRAVADO<br>SO VALE COM OS VALORES REAIS DE NANOBOOTS</div>
+<div id="visor"><small id="exp">TOQUE NOS BOTOES OU DIGITE</small><div id="res">0</div></div>
+<div id="aprend">🧠 APRENDIZADO: 0 CONTAS - MEMORIA: 0 - HARMONIA: LIGADA</div>
+<div id="teclas">
+<button onclick="limpar()">C</button><button onclick="apagar()">⌫</button><button onclick="add('%')">%</button><button onclick="add('/')" class="ciano">÷</button>
+<button onclick="add('7')">7</button><button onclick="add('8')">8</button><button onclick="add('9')">9</button><button onclick="add('*')" class="ciano">×</button>
+<button onclick="add('4')">4</button><button onclick="add('5')">5</button><button onclick="add('6')">6</button><button onclick="add('-')" class="ciano">−</button>
+<button onclick="add('1')">1</button><button onclick="add('2')">2</button><button onclick="add('3')">3</button><button onclick="add('+')" class="ciano">+</button>
+<button onclick="add('0')">0</button><button onclick="add('.')">.</button><button onclick="add('(')">(</button><button onclick="add(')')" class="ciano">)</button>
+<button onclick="calc()" class="verde">= CALCULAR</button><button onclick="nanoboot()" class="roxo">NANOBOOT</button><button onclick="auditoria()" class="roxo">AUDITORIA</button><button onclick="verCod()" class="ciano">CODIGO</button>
+<button id="harmBtn" onclick="toggleHarm()" style="grid-column:span 4">🌬️ HARMONIA: LIGADA - TODAS AS PARTICULAS JUNTAS</button>
+</div>
+<div id="reais"><b>VALORES REAIS - TRAVADOS:</b><br>
+13 GRUPOS<br>23.013 POR GRUPO<br>13 x 23.013 = <b>299.169</b><br>299.169 + 13 = <b>299.182 TOTAL</b><br>13 x 13 = <b>169</b> | 13 x 13 x 13 = <b>2.197</b> | 169 x 100 = <b>16.900</b><br><span id="status">✅ AUDITORIA: AGUARDANDO</span>
+</div>
+<div id="hist"><b>HISTORICO - APRENDIZADO</b><br><span id="histList">Nenhuma conta ainda.</span></div>
+<div id="codigo"></div>
+</div>
+<script>
+var bg=document.getElementById("bg"),bctx=bg.getContext("2d");
+function rs(){bg.width=innerWidth;bg.height=innerHeight;}addEventListener("resize",rs);rs();
+// TODAS AS PARTICULAS NA TELA EM HARMONIA - DENTRO DA CALCULADORA
+var AB=[{c:"#FFD700"},{c:"#FF2D2D"},{c:"#FFFFFF"},{c:"#FF69B4"},{c:"#FF8C00"},{c:"#00FF7F"},{c:"#00FFFF"},{c:"#2D7DFF"},{c:"#FF00FF"},{c:"#9B30FF"},{c:"#FFC300"},{c:"#00FFAA"},{c:"#00FF41"}];
+var pts=[]; AB.forEach(function(b,gi){ var n=gi===12?700:460; for(var i=0;i<n;i++){ var a=Math.random()*6.28; pts.push({gi:gi,c:b.c,a:a,r:Math.sqrt(Math.random()),x:Math.random(),y:Math.random(),fase:Math.random()*6.28}); } });
+var t=0,harm=true;
+function animBg(){
+  requestAnimationFrame(animBg); t+=0.015;
+  var respiro = harm ? 1+Math.sin(t*1.2)*0.08 : 1;
+  var onda = harm ? Math.sin(t*0.8)*0.02 : 0;
+  bctx.fillStyle="rgba(0,0,0,0.25)"; bctx.fillRect(0,0,bg.width,bg.height);
+  // 13 centros em harmonia - circulo que gira devagar junto
+  var C=[]; for(var g=0;g<13;g++){ var ang=g/13*6.28 + t*0.15; C.push([0.5+Math.cos(ang)*0.38, 0.5+Math.sin(ang)*0.38]); }
+  bctx.globalAlpha=0.12;
+  for(var i=0;i<13;i++){ bctx.strokeStyle=AB[i].c; bctx.beginPath(); bctx.moveTo(C[i][0]*bg.width,C[i][1]*bg.height); bctx.lineTo(C[(i+1)%13][0]*bg.width,C[(i+1)%13][1]*bg.height); bctx.stroke(); }
+  bctx.globalAlpha=1;
+  for(var i=0;i<pts.length;i++){
+    var p=pts[i], c=C[p.gi], R=p.gi===12?0.045:0.035;
+    var angH = p.a + (harm?t*0.3:0) + onda;
+    var rH = p.r * respiro;
+    var tx,ty;
+    if(p.fase<2){ tx=c[0]+Math.cos(angH)*R*0.9*rH; ty=c[1]+Math.sin(angH)*R*0.6*rH; }
+    else if(p.fase<4){ var lado=p.fase<3?-1:1; tx=c[0]+lado*R*0.6+Math.cos(angH)*R*0.4*rH; ty=c[1]-R*0.7+Math.sin(angH)*R*0.2*rH; }
+    else { tx=c[0]+R*0.85+Math.cos(angH)*R*0.25*rH; ty=c[1]+Math.sin(angH)*R*0.25*rH; }
+    p.x+=(tx-p.x)*0.10; p.y+=(ty-p.y)*0.10;
+    bctx.fillStyle=p.c; bctx.beginPath(); bctx.arc(p.x*bg.width,p.y*bg.height,1.8,0,7); bctx.fill();
+  }
+}
+animBg();
+function toggleHarm(){ harm=!harm; document.getElementById("harmBtn").textContent=harm?"🌬️ HARMONIA: LIGADA - TODAS AS PARTICULAS JUNTAS":"🌬️ HARMONIA: DESLIGADA"; document.getElementById("aprend").textContent="🧠 APRENDIZADO: "+aprendidas+" CONTAS - MEMORIA: "+Object.keys(memoria).length+" - HARMONIA: "+(harm?"LIGADA":"DESLIGADA"); }
+// CALCULADORA - MESMA, NAO MUDOU
+var exp="",hist=[],memoria={},aprendidas=0;
+var REAIS={grupos:13,porGrupo:23013,total:299169,totalComLideres:299182,secundarios:169};
+function fmt(n){ if(!isFinite(n)) return "ERRO"; return n.toLocaleString("pt-BR",{maximumFractionDigits:6}); }
+function add(v){ exp+=v; document.getElementById("exp").textContent=exp; }
+function limpar(){ exp=""; document.getElementById("exp").textContent="TOQUE NOS BOTOES OU DIGITE"; document.getElementById("res").textContent="0"; }
+function apagar(){ exp=exp.slice(0,-1); document.getElementById("exp").textContent=exp||"TOQUE NOS BOTOES OU DIGITE"; }
+function aprende(c,v){ if(!memoria[c]){ memoria[c]=v; aprendidas++; } document.getElementById("aprend").textContent="🧠 APRENDIZADO: "+aprendidas+" CONTAS - MEMORIA: "+Object.keys(memoria).length+" - HARMONIA: "+(harm?"LIGADA":"DESLIGADA"); }
+function registra(t){ hist.unshift(t); if(hist.length>50) hist.pop(); document.getElementById("histList").innerHTML=hist.join("<br>"); }
+function calc(){
+  if(!exp) return;
+  if(memoria[exp]){ document.getElementById("res").textContent=fmt(memoria[exp])+" ⚡ MEMORIA"; registra(exp+" = "+fmt(memoria[exp])+" (MEMORIA)"); return; }
+  try{ var v=Function('"use strict"; return ('+exp+')')(); document.getElementById("res").textContent=fmt(v); aprende(exp,v); registra(exp+" = "+fmt(v)); }
+  catch(e){ document.getElementById("res").textContent="ERRO"; }
+}
+function nanoboot(){
+  var contas=["13 x 23.013 = 299.169 nanoboots","299.169 + 13 = 299.182 total","13 x 13 = 169 secundarios","13 x 13 x 13 = 2.197 nanobots","169 x 100 = 16.900 nanobees","299.169 / 13 = 23.013 por grupo"];
+  var c=contas[Math.floor(Math.random()*contas.length)];
+  document.getElementById("exp").textContent="NANOBOOT REAL: "+c; document.getElementById("res").textContent=c; registra("🐝 "+c);
+}
+function auditoria(){
+  var ok = (REAIS.grupos*REAIS.porGrupo===REAIS.total) && (REAIS.total+REAIS.grupos===REAIS.totalComLideres);
+  var txt = ok ? "✅ AUDITORIA: TUDO CERTO - VALORES REAIS CONFIRMADOS" : "❌ AUDITORIA: VALOR ERRADO - TRAVADO";
+  document.getElementById("status").textContent=txt; document.getElementById("res").textContent=txt; registra("🔒 "+txt);
+}
+function verCod(){
+  var el=document.getElementById("codigo");
+  if(el.style.display==="block"){ el.style.display="none"; return; }
+  el.style.display="block"; el.textContent=document.documentElement.outerHTML.slice(0,12000)+"\n\n... CODIGO COMPLETO NESTE ARQUIVO ...";
+}
+addEventListener("keydown",function(e){ if("0123456789+-*/().%".includes(e.key)) add(e.key); else if(e.key==="Enter") calc(); else if(e.key==="Backspace") apagar(); else if(e.key==="Escape") limpar(); });
+auditoria();
+</script></body></html>

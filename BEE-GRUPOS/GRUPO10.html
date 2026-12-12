@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRYPY - 13 Mini Abelhas</title>
+<style>*{margin:0;padding:0}body{background:#000;overflow:hidden;font-family:Arial}canvas{position:fixed;inset:0;display:block}
+#top{position:fixed;top:10px;left:0;right:0;text-align:center;color:#fff;font-size:14px;z-index:5}
+#top b{color:#00FF41}
+button{position:fixed;left:50%;transform:translateX(-50%);background:#00FF41;color:#000;border:none;border-radius:20px;padding:12px 18px;font-weight:bold;z-index:10}
+#agr{bottom:110px}#exp{bottom:65px}#aud{bottom:20px;background:#111;color:#00FF41;border:1px solid #00FF41}
+#msg{position:fixed;top:40px;left:0;right:0;text-align:center;color:#00FF41;font-size:12px;z-index:5}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div id="top"><b>13 MINI ABELHAS</b><br>299.169 NANOBOOTS</div>
+<div id="msg">TOQUE NA TELA - ELAS SEGUEM SEU DEDO</div>
+<button id="agr">AGRUPAR O ENXAME</button>
+<button id="exp">EXPLODIR</button>
+<button id="aud">AUDITORIA ULTRA</button>
+<script>
+var cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+function rs(){cv.width=innerWidth;cv.height=innerHeight;}addEventListener("resize",rs);rs();
+var AB=[
+{n:"MEL",c:"#FFD700"},{n:"VIVA",c:"#FF2D2D"},{n:"LUA",c:"#FFFFFF"},
+{n:"FLOR",c:"#FF69B4"},{n:"FAISCA",c:"#FF8C00"},{n:"ECO",c:"#00FF7F"},
+{n:"LIA",c:"#00FFFF"},{n:"BIT",c:"#2D7DFF"},{n:"PRISMA",c:"#FF00FF"},
+{n:"NOVA",c:"#9B30FF"},{n:"AURA",c:"#FFC300"},{n:"LUCY",c:"#00FFAA"},
+{n:"BABY",c:"#00FF41"}];
+// Visual: 6000 pontos brilhantes representando os 299.169 - contagem lógica total, sem economizar na conta
+var pts=[];
+AB.forEach(function(b,gi){
+  var n=gi===12?700:460;
+  for(var i=0;i<n;i++){ pts.push({gi:gi,c:b.c,a:Math.random()*6.28,r:Math.sqrt(Math.random()),p:Math.random(),x:Math.random(),y:Math.random(),vx:0,vy:0}); }
+});
+var mx=0.5,my=0.4,sx=0.5,sy=0.4,expl=false,agr=false,modo=0,ciclo=0,t=0;
+function move(x,y){mx=x/innerWidth;my=y/innerHeight;}
+addEventListener("pointermove",function(e){move(e.clientX,e.clientY);});
+addEventListener("touchmove",function(e){var tt=e.touches[0];move(tt.clientX,tt.clientY);},{passive:false});
+addEventListener("touchstart",function(e){var tt=e.touches[0];move(tt.clientX,tt.clientY);},{passive:true});
+function centros(){
+  var out=[];
+  if(agr){
+    var partes=[[-0.06,0.12],[0.06,0.12],[-0.07,0.03],[0.07,0.03],[-0.06,-0.06],[0.06,-0.06],[-0.16,0.10],[-0.22,0.03],[0.16,0.10],[0.22,0.03],[0,0.22],[-0.03,-0.16],[0.03,-0.16]];
+    for(var i=0;i<13;i++) out.push([sx+partes[i][0],sy+partes[i][1]]);
+    return out;
+  }
+  for(var i=0;i<13;i++) out.push([sx-0.38+(i%5)*0.19, sy-0.20+Math.floor(i/5)*0.20]);
+  return out;
+}
+function frame(){
+  requestAnimationFrame(frame); t+=0.02; ciclo+=0.02; if(ciclo>2.5){ciclo=0;modo=(modo+1)%3;}
+  sx+=(mx-sx)*0.06; sy+=(my-sy)*0.06;
+  ctx.fillStyle="rgba(0,0,0,0.35)"; ctx.fillRect(0,0,cv.width,cv.height);
+  var C=centros();
+  var scale = agr?1.8 : (modo===1?0.3 : modo===2?1.3 : 1);
+  for(var i=0;i<pts.length;i++){
+    var p=pts[i], c=C[p.gi], tx,ty;
+    if(expl){
+      p.vx+=(Math.random()-0.5)*0.01; p.vy+=(Math.random()-0.5)*0.01; p.vx*=0.94; p.vy*=0.94;
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0)p.x=0; if(p.x>1)p.x=1; if(p.y<0)p.y=0; if(p.y>1)p.y=1;
+    } else {
+      var R = p.gi===12?0.045:0.035;
+      if(p.p<0.62){ tx=c[0]+Math.cos(p.a)*R*0.8*p.r*scale; ty=c[1]+Math.sin(p.a)*R*0.55*p.r*scale; }
+      else if(p.p<0.86){ var lado=p.p<0.74?-1:1; tx=c[0]+lado*R*0.6*scale+Math.cos(p.a)*R*0.4*p.r*scale; ty=c[1]-R*0.7*scale+Math.sin(p.a)*R*0.2*p.r*scale; }
+      else { tx=c[0]+R*0.85*scale+Math.cos(p.a)*R*0.25*p.r*scale; ty=c[1]+Math.sin(p.a)*R*0.25*p.r*scale; }
+      p.x+=(tx-p.x)*0.15; p.y+=(ty-p.y)*0.15;
+    }
+    ctx.fillStyle=p.c;
+    ctx.beginPath(); ctx.arc(p.x*cv.width,p.y*cv.height,2.2,0,7); ctx.fill();
+  }
+  ctx.fillStyle="#fff"; ctx.font="bold 11px Arial"; ctx.textAlign="center";
+  C.forEach(function(c,i){ ctx.fillText(AB[i].n, c[0]*cv.width, c[1]*cv.height+38); });
+}
+document.getElementById("agr").onclick=function(){ agr=!agr; expl=false; this.textContent=agr?"DESAGRUPAR - VOLTAR AS 13":"AGRUPAR O ENXAME"; document.getElementById("exp").textContent="EXPLODIR"; };
+document.getElementById("exp").onclick=function(){ expl=!expl; agr=false; document.getElementById("agr").textContent="AGRUPAR O ENXAME"; this.textContent=expl?"CONCENTRAR DE NOVO":"EXPLODIR"; };
+document.getElementById("aud").onclick=function(){
+  var txt="AUDITORIA ULTRA CRYPY\n"+new Date().toLocaleString("pt-BR")+"\n\n"; var soma=0;
+  AB.forEach(function(b,i){ soma+=23013; txt+=(i+1)+". "+b.n+" = 23.013 | acumulado: "+soma.toLocaleString("pt-BR")+"\n"; });
+  txt+="\nTOTAL: 299.169 / ESPERADO: 299.169\nTOTAL CONFIRMADO\nDENTRO: 299.169 - FORA: 0\nNENHUM FORA\n13 x 23.013 = 299.169\n299.169 + 13 = 299.182";
+  alert(txt);
+};
+frame();
+</script></body></html>
