@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR"><head><script data-crypy-neural-heart-bridge="v1">(function(){'use strict';if(window.CRPY_NEURAL_BRIDGE)return;const bpm=72,period=60000/bpm,role="CLOCK",schema='crypy.neural.pulse.v1';let channel=null,lastBeat=-1;const beatIndex=()=>Math.floor(Date.now()/period),phase=()=>((Date.now()%period)+period)%period/period;const bridge={version:1,role,bpm,beatIndex,phase,lastPulse:null,lastPeer:null,transport:'clock+local-origin-broadcast',cloudConnected:false};window.CRPY_NEURAL_BRIDGE=bridge;try{if('BroadcastChannel'in window){channel=new BroadcastChannel('crypy-neural-heart-v1');channel.onmessage=(event)=>{const m=event.data;if(!m||m.schema!==schema||m.role===role||!Number.isFinite(m.sentAt)||Math.abs(Date.now()-m.sentAt)>5000)return;bridge.lastPeer=m;window.dispatchEvent(new CustomEvent('crypy:neural:peer',{detail:m}));};}}catch(_){channel=null;}function tick(){const n=beatIndex();if(n===lastBeat)return;lastBeat=n;const pulse={schema,role,bpm,beatIndex:n,phase:phase(),sentAt:Date.now()};bridge.lastPulse=pulse;window.dispatchEvent(new CustomEvent('crypy:neural:pulse',{detail:pulse}));try{if(channel)channel.postMessage(pulse);}catch(_){}}const timer=setInterval(tick,120);document.addEventListener('visibilitychange',tick);window.addEventListener('pagehide',()=>{clearInterval(timer);if(channel)channel.close();},{once:true});tick();})();</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title></title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-size:0!important;color:transparent!important}
@@ -31,6 +31,7 @@ const sec=[]; for(let i=0;i<169;i++){sec.push({a:Math.random()*Math.PI*2,r:.30+M
 let t=0;
 function draw(){
  t+=0.008*VEL;
+ const CRPY_SYNC_BEAT=window.CRPY_NEURAL_BRIDGE?window.CRPY_NEURAL_BRIDGE.phase():0;
  const W=cv.width,H=cv.height,CX=W/2,CY=H/2,R=Math.min(W,H)/2;
  ctx.clearRect(0,0,W,H);
  // ARO DE NANOBOOTS - o circulo do relogio e nanoboot
@@ -50,7 +51,7 @@ function draw(){
  ponteiroNanoboot((m+s/60)/60*Math.PI*2,.52,'#39FF14',34);
  ponteiroNanoboot(s/60*Math.PI*2,.68,'#FF2A2A',44);
  // MOTOR CENTRAL DE NANOBOOTS
- for(let i=0;i<24;i++){const a=i/24*Math.PI*2; const x=CX+Math.cos(a+t)*R*0.035, y=CY+Math.sin(a+t)*R*0.035; ctx.fillStyle='#39FF14'; ctx.fillRect(x,y,2*devicePixelRatio,2*devicePixelRatio);}
+ for(let i=0;i<24;i++){const a=i/24*Math.PI*2; const x=CX+Math.cos(a+t+CRPY_SYNC_BEAT*Math.PI*2)*R*0.035, y=CY+Math.sin(a+t+CRPY_SYNC_BEAT*Math.PI*2)*R*0.035; ctx.fillStyle='#39FF14'; ctx.fillRect(x,y,2*devicePixelRatio,2*devicePixelRatio);}
  ctx.fillStyle='#39FF14'; ctx.beginPath(); ctx.arc(CX,CY,2.5*devicePixelRatio,0,Math.PI*2); ctx.fill();
  window.CRPY_MEMORIA.ciclos++;
  requestAnimationFrame(draw);
@@ -139,6 +140,7 @@ const sec=[]; for(let i=0;i<169;i++){sec.push({a:Math.random()*Math.PI*2,r:.30+M
 let t=0, ultimoSegundo=-1, ultimoMinuto=-1, ultimaHora=-1;
 function draw(){
  t+=0.008*VEL;
+ const CRPY_SYNC_BEAT=window.CRPY_NEURAL_BRIDGE?window.CRPY_NEURAL_BRIDGE.phase():0;
  const W=cv.width,H=cv.height,CX=W/2,CY=H/2,R=Math.min(W,H)/2;
  ctx.clearRect(0,0,W,H);
  aro.forEach((n,i)=>{const a=n.a+t*0.02; const rr=n.base+Math.sin(t*0.5+n.pulso)*0.008; const x=CX+Math.cos(a)*R*rr, y=CY+Math.sin(a)*R*rr; ctx.fillStyle=n.c; ctx.globalAlpha=.95; ctx.fillRect(x,y,2.2*devicePixelRatio,2.2*devicePixelRatio);}); ctx.globalAlpha=1;
@@ -164,7 +166,7 @@ function draw(){
  ponteiroNanoboot((h+m/60)/12*Math.PI*2,.32,'#FFFFFF',22);
  ponteiroNanoboot((m+s/60)/60*Math.PI*2,.52,'#39FF14',34);
  ponteiroNanoboot(s/60*Math.PI*2,.68,'#FF2A2A',44);
- for(let i=0;i<24;i++){const a=i/24*Math.PI*2; const x=CX+Math.cos(a+t)*R*0.035, y=CY+Math.sin(a+t)*R*0.035; ctx.fillStyle='#39FF14'; ctx.fillRect(x,y,2*devicePixelRatio,2*devicePixelRatio);}
+ for(let i=0;i<24;i++){const a=i/24*Math.PI*2; const x=CX+Math.cos(a+t+CRPY_SYNC_BEAT*Math.PI*2)*R*0.035, y=CY+Math.sin(a+t+CRPY_SYNC_BEAT*Math.PI*2)*R*0.035; ctx.fillStyle='#39FF14'; ctx.fillRect(x,y,2*devicePixelRatio,2*devicePixelRatio);}
  ctx.fillStyle='#39FF14'; ctx.beginPath(); ctx.arc(CX,CY,2.5*devicePixelRatio,0,Math.PI*2); ctx.fill();
  window.CRPY_MEMORIA.ciclos++;
  requestAnimationFrame(draw);
