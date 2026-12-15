@@ -10,11 +10,12 @@
   {
     "path": "assets/de059533826037aa-SSD-QUANTUM.html",
     "file": {
-      "file_name": "SSD-QUANTUM.html",
+      "file_name": "/mnt/data/.krabby/agentic_web_artifacts/agentic_artifact_836084238937/083ea8bba321/assets/de059533826037aa-SSD-QUANTUM.html",
       "storage_handle": "",
       "storage_type": "MANIFOLD",
       "fbid": 1046785057769582,
       "mime": "text/html",
+      "href": "https://scontent.xx.fbcdn.net/m1/v/t6/AQMKLxJs8ZNTpDj6AAUXNyWauWo5cELVyNUApTvC8WFA7EpXNh5qM2XHCdj6_6haUbDqatBmIkqf_2dt10_yAFOY1CtNUGFBKphZZtRQQMKdcecgK7dGNlA6Uqy9?ccb=10-5&oh=00_AQVQHPnQVWoZ33pDkTXe4Cr51Z-7rCBfCbQnA9-rXPiLcA&oe=6B22549E&_nc_sid=4ee932",
       "source_identifiers": [
         {
           "type": "typed_fbid",
@@ -22,18 +23,7 @@
             "fbid": 1046785057769582,
             "fbtype": 71334
           }
-        }
-      ],
-      "media_origin": "USER_UPLOAD"
-    }
-  },
-  {
-    "path": "index.css",
-    "file": {
-      "file_name": "/mnt/data/.krabby/agentic_web_artifacts/agentic_artifact_836084238937/5782448fa25a/index.css",
-      "storage_handle": "",
-      "storage_type": "BASE64",
-      "source_identifiers": [
+        },
         {
           "type": "url",
           "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-97ab8ab901926b3195835c9e55e08ebb2f7d88dd7ac65d60/actions"
@@ -44,7 +34,38 @@
         "container.create",
         "container.create_web_artifact_agent_stateful",
         "container.edit_file",
-        "container.validate_react_artifact"
+        "container.validate_react_artifact",
+        "container.view"
+      ],
+      "media_origin": "USER_UPLOAD"
+    }
+  },
+  {
+    "path": "index.css",
+    "file": {
+      "file_name": "/mnt/data/src/index.css",
+      "storage_handle": "",
+      "storage_type": "BASE64",
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1046785057769582,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-97ab8ab901926b3195835c9e55e08ebb2f7d88dd7ac65d60/actions"
+        }
+      ],
+      "source_tools": [
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.validate_react_artifact",
+        "container.view"
       ]
     }
   }
